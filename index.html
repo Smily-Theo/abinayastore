@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Abinaya Store - Studio services, fancy items, gifts, and more in Dindigul. Explore our wide range of products and services.">
+    <meta name="theme-color" content="#1a1a1a">
+    <title>Abinaya Store | Studio, Fancy, Gifts & More in Dindigul</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c2c2c;
+            --secondary: #8b4513;
+            --accent: #d4af37;
+            --light: #f5f5f5;
+            --white: #ffffff;
+            --text: #333333;
+            --border: #e0e0e0;
+            --success: #4caf50;
+            --error: #f44336;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============ NAVIGATION ============ */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s ease;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .logo-placeholder {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .whatsapp-btn:hover {
+            background: #1ebd59;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2.5px;
+            background: var(--text);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            margin-top: 70px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #faf8f3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            animation: fadeInLeft 0.8s ease;
+        }
+
+        .hero-logo {
+            text-align: center;
+            animation: fadeInRight 0.8s ease;
+        }
+
+        .hero-logo-box {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            background: var(--white);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-logo-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-logo-img {
+            width: 85%;
+            height: auto;
+            object-fit: contain;
+            max-height: 280px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-logo-placeholder {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 48px;
+        }
+
+        .hero h1 {
+            font-family: 'Crimson Text', serif;
+            font-size: 56px;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 480px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(44, 44, 44, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #1a1a1a;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(44, 44, 44, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* ============ SECTIONS ============ */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-heading {
+            font-family: 'Crimson Text', serif;
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        /* ============ ABOUT SECTION ============ */
+        #about {
+            background: linear-gradient(180deg, #fafaf8 0%, #f5f5f5 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .about-text p {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.9;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .highlight-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-card p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 16px;
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+
+        .about-image-icon {
+            font-size: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ============ CATEGORIES SECTION ============ */
+        #categories {
+            background: var(--white);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+
+        .category-icon {
+            font-size: 56px;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(139, 69, 19, 0.1) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-icon {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .category-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .category-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ============ WHY CHOOSE US SECTION ============ */
+        #why-choose {
+            background: linear-gradient(180deg, #f5f5f5 0%, #fafaf8 100%);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .reason-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .reason-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .reason-icon {
+            font-size: 28px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .reason-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .reason-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* ============ LOCATION SECTION ============ */
+        #location {
+            background: var(--white);
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .location-info {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 3rem;
+            border-radius: 16px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .location-info::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .location-info-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .location-info h2 {
+            font-family: 'Crimson Text', serif;
+            font-size: 36px;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .location-details {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .location-details strong {
+            color: var(--accent);
+        }
+
+        .location-hours {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .location-hours h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .location-hours p {
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .directions-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .location-map {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(139, 69, 19, 0.05) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            text-align: center;
+        }
+
+        .map-icon {
+            font-size: 64px;
+            margin-bottom: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .location-map h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .location-map p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ============ ENQUIRY FORM SECTION ============ */
+        #enquiry {
+            background: linear-gradient(180deg, #fafaf8 0%, #f5f5f5 100%);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.95rem 1rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-error {
+            color: var(--error);
+            font-size: 13px;
+            margin-top: 0.35rem;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: var(--error);
+        }
+
+        .form-group.error .form-error {
+            display: block;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .form-submit:hover:not(:disabled) {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(44, 44, 44, 0.2);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 14px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .form-message.success {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--error);
+            border-left: 4px solid var(--error);
+            display: block;
+        }
+
+        /* ============ CONTACT SECTION ============ */
+        #contact {
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 40px;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .contact-item h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-item a,
+        .contact-item p {
+            font-size: 14px;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin: 0.35rem 0;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        .contact-hours {
+            font-size: 13px;
+            color: #999;
+            margin-top: 0.5rem;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+            border-top: 2px solid var(--accent);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section p {
+            font-size: 14px;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            animation: fadeUp 0.6s ease;
+        }
+
+        /* ============ RESPONSIVE DESIGN ============ */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .about-content,
+            .location-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                font-size: 36px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .nav-cta {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .whatsapp-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .logo-section {
+                gap: 0.5rem;
+            }
+
+            .brand-text {
+                font-size: 16px;
+            }
+
+            .hero {
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .section-heading {
+                font-size: 28px;
+            }
+
+            .section-subtitle {
+                font-size: 14px;
+            }
+
+            .hero-logo-box {
+                max-width: 100%;
+            }
+
+            .location-info,
+            .about-image {
+                min-height: 300px;
+                padding: 2rem;
+            }
+        }
+
+        /* ============ MOBILE MENU ============ */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            flex-direction: column;
+            padding: 1.5rem 2rem;
+            gap: 1rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <img id="logoImg" class="logo-img" src="logo-optimized.jpg" alt="Abinaya Studio & Video Logo" title="Abinaya Store">
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#categories">What We Offer</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="https://wa.me/919842465534" class="whatsapp-btn" target="_blank">
+                    📱 WhatsApp
+                </a>
+            </div>
+
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#categories">What We Offer</a>
+            <a href="#contact">Contact</a>
+            <a href="https://wa.me/919842465534" target="_blank" style="color: #25d366; font-weight: 600;">WhatsApp Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Everything You Need, All in One Place</h1>
+                <p>Discover a convenient range of studio services, fancy items, covering items, slippers, school essentials, general items and gifts — all at Abinaya Store.</p>
+                <div class="hero-cta-group">
+                    <button class="btn btn-primary" onclick="document.getElementById('enquiry').scrollIntoView({behavior: 'smooth'})">Send an Enquiry</button>
+                    <a href="https://maps.app.goo.gl/twN3XB88obPjU7cE6?g_st=ic" class="btn btn-secondary" target="_blank">Get Directions 📍</a>
+                </div>
+            </div>
+
+            <div class="hero-logo">
+                <div class="hero-logo-box">
+                    <img id="heroLogo" class="hero-logo-img" src="3.png" alt="Abinaya Studio & Video - Professional Logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+     <section id="about">
+        <div class="section-container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Your Shopping Destination</h2>
+                    <p>Abinaya Store is your one-stop destination for everything you need. With a carefully curated selection of products across multiple categories, we bring convenience, quality, and choice under one roof right here in Dindigul.</p>
+                    <p>From studio services to fashion, school supplies to everyday essentials, and thoughtful gifts for every occasion - we've got you covered. Our commitment is to make your shopping experience seamless, enjoyable, and rewarding.</p>
+                    
+                    <div class="about-highlights">
+                        <div class="highlight-card">
+                            <h3>🏪 Wide Variety</h3>
+                            <p>Multiple product categories under one roof</p>
+                        </div>
+                        <div class="highlight-card">
+                            <h3>📍 Prime Location</h3>
+                            <p>Conveniently located on Kovil Street</p>
+                        </div>
+                        <div class="highlight-card">
+                            <h3>💬 Easy Contact</h3>
+                            <p>Multiple ways to reach us easily</p>
+                        </div>
+                        <div class="highlight-card">
+                            <h3>🕐 Extended Hours</h3>
+                            <p>Open 7 AM to 9 PM every day</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-image">
+                    <img src="abouthero.jpg" alt="Shopping bags and products at Abinaya Store" class="about-image-img">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Categories Section -->
+    <section id="categories">
+        <div class="section-container">
+            <h2 class="section-heading">What We Offer</h2>
+            <p class="section-subtitle">Explore our wide range of products and services across multiple categories</p>
+
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">📸</div>
+                    <h3>Studio Services</h3>
+                    <p>Professional studio-related services for your creative needs</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">✨</div>
+                    <h3>Fancy Items</h3>
+                    <p>Beautiful and decorative items to add elegance to your space</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">💍</div>
+                    <h3>Covering Jewels</h3>
+                    <p>Gold-Covering jewels with Wonderfull Quality ! That makes you look much pretty</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">👞</div>
+                    <h3>Slippers</h3>
+                    <p>Comfortable and stylish slippers for everyday wear</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">📚</div>
+                    <h3>School Items</h3>
+                    <p>Complete range of school supplies and educational materials</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🛒</div>
+                    <h3>General Items</h3>
+                    <p>Essential everyday products for your household needs</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🎁</div>
+                    <h3>Gift Items</h3>
+                    <p>Thoughtful gift options for every occasion and celebration</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose">
+        <div class="section-container">
+            <h2 class="section-heading">Why Choose Abinaya Store</h2>
+            <p class="section-subtitle">Discover the reasons customers prefer Abinaya Store for their shopping needs</p>
+
+            <div class="why-grid">
+                <div class="reason-card">
+                    <div class="reason-icon">📦</div>
+                    <h3>Wide Range</h3>
+                    <p>Extensive collection across seven different categories</p>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-icon">📍</div>
+                    <h3>Local Location</h3>
+                    <p>Conveniently located in Anumantharayan Kottai, Dindigul</p>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-icon">💬</div>
+                    <h3>Easy Enquiry</h3>
+                    <p>Multiple ways to get in touch and ask questions</p>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-icon">🎯</div>
+                    <h3>Diverse Options</h3>
+                    <p>Something for everyone across different product categories</p>
+                </div>
+
+                <div class="reason-card">
+                    <div class="reason-icon">🕐</div>
+                    <h3>Extended Hours</h3>
+                    <p>Open from 7:00 AM to 9:00 PM for your convenience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location">
+        <div class="section-container">
+            <h2 class="section-heading">Visit Us Today</h2>
+            <p class="section-subtitle">Find us at our convenient location in Dindigul</p>
+
+            <div class="location-content">
+                <div class="location-info">
+                    <div class="location-info-content">
+                        <h2>📍 Abinaya Store</h2>
+                        <div class="location-details">
+                            <div><strong>Address:</strong><br>Kovil Street<br>Anumantharayan Kottai<br>Dindigul - 624002</div>
+                        </div>
+                        <div class="location-hours">
+                            <h3>Business Hours</h3>
+                            <p>7:00 AM - 9:00 PM</p>
+                        </div>
+                        <a href="https://maps.app.goo.gl/twN3XB88obPjU7cE6?g_st=ic" class="btn btn-primary" target="_blank" style="text-align: center; justify-content: center;">
+                            <span class="directions-btn">📍 Get Directions</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="location-map">
+                    <div class="map-icon">🗺️</div>
+                    <h3>Open in Maps</h3>
+                    <p>Click the directions button to view our exact location and navigate to our store</p>
+                    <a href="https://maps.app.goo.gl/twN3XB88obPjU7cE6?g_st=ic" class="btn btn-secondary" target="_blank">View on Google Maps 🔗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enquiry Form Section -->
+    <section id="enquiry">
+        <div class="section-container">
+            <h2 class="section-heading">Have an Enquiry?</h2>
+            <p class="section-subtitle">Get in touch with Abinaya Store for product and service enquiries</p>
+
+            <div class="form-container">
+                <div class="form-message" id="formMessage"></div>
+
+                <form id="enquiryForm">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required>
+                        <div class="form-error">Please enter your name</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                        <div class="form-error">Please enter a valid phone number</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                        <div class="form-error">Please enter a valid email address</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" required></textarea>
+                        <div class="form-error">Please enter your message</div>
+                    </div>
+
+                    <button type="submit" class="form-submit" id="submitBtn">Submit Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-container">
+            <h2 class="section-heading">Get in Touch</h2>
+            <p class="section-subtitle">Connect with us through any of these channels</p>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <h3>Phone</h3>
+                    <a href="tel:+919842465534">+91 9842465534</a>
+                    <a href="tel:+917904879645">+91 7904879645</a>
+                    <a href="tel:+919080431349">+91 9080431349</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <a href="mailto:arul.samtheo@gmail.com">arul.samtheo@gmail.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">💚</div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/919842465534" target="_blank">Chat with us</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <p>Kovil Street, Anumantharayan Kottai</p>
+                    <p>Dindigul - 624002</p>
+                    <div class="contact-hours">Open 7:00 AM - 9:00 PM</div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📷</div>
+                    <h3>Instagram</h3>
+                    <a href="https://www.instagram.com/abinaya_studio_/" target="_blank">@abinaya_studio_</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">🗺️</div>
+                    <h3>Directions</h3>
+                    <a href="https://maps.app.goo.gl/twN3XB88obPjU7cE6?g_st=ic" target="_blank">View on Google Maps</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div style="margin-bottom: 1rem;">
+                    <img src="logo-optimized.jpg" alt="Abinaya Studio & Video Logo" style="height: 60px; width: auto; margin-bottom: 0.75rem;">
+                    <p style="font-weight: 700; color: var(--white); margin-bottom: 0.5rem;">Abinaya Store</p>
+                </div>
+                <p>Your convenient local destination for a diverse range of products and services. Everything you need, all in one place.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:+919842465534">+91 9842465534</a></li>
+                    <li><a href="mailto:arul.samtheo@gmail.com">arul.samtheo@gmail.com</a></li>
+                    <li>Kovil Street<br>Anumantharayan Kottai<br>Dindigul - 624002</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/abinaya_studio_/" target="_blank" title="Instagram">📷</a>
+                    <a href="https://wa.me/919842465534" target="_blank" title="WhatsApp">💚</a>
+                    <a href="https://maps.app.goo.gl/twN3XB88obPjU7cE6?g_st=ic" target="_blank" title="Google Maps">📍</a>
+                </div>
+                <p style="font-size: 12px; margin-top: 1rem;">Open 7:00 AM - 9:00 PM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Abinaya Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============ CONFIGURATION ============
+        // Replace this with your deployed Google Apps Script URL
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8GQcHzxYSfZwWQj_QdVi3IWp5i1zXr0HrU8QVTzjIicZs2CJ4gD20VOrRFm3Cd-mi/exec";
+
+        // ============ LOGO HANDLING ============
+        // Logo is now integrated with actual image files
+        // To change logo: replace logo-optimized.jpg with your logo file
+        // Ensure new logo file is in the same directory as index.html
+        console.log('✅ Logo: Abinaya Studio & Video - Loaded Successfully');
+
+        // ============ NAVIGATION ============
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            const spans = hamburger.querySelectorAll('span');
+            if (mobileMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translateY(12px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translateY(-12px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('.mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                const spans = hamburger.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+
+        // ============ FORM VALIDATION & SUBMISSION ============
+        const form = document.getElementById('enquiryForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formMessage = document.getElementById('formMessage');
+
+        function validateEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        function validatePhone(phone) {
+            const regex = /^[0-9\-\+\(\)\s]{7,}$/;
+            return regex.test(phone);
+        }
+
+        function clearFormErrors() {
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+        }
+
+        function showFormError(fieldName, message) {
+            const field = document.getElementById(fieldName);
+            const group = field.parentElement;
+            group.classList.add('error');
+            group.querySelector('.form-error').textContent = message;
+        }
+
+        function showFormMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.className = `form-message ${type}`;
+            setTimeout(() => {
+                formMessage.style.opacity = '0';
+                formMessage.style.transition = 'opacity 0.3s ease';
+            }, 5000);
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearFormErrors();
+            formMessage.style.opacity = '1';
+            formMessage.style.transition = 'none';
+
+            // Get form data
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Validate
+            let isValid = true;
+
+            if (!name) {
+                showFormError('name', 'Please enter your name');
+                isValid = false;
+            }
+
+            if (!phone) {
+                showFormError('phone', 'Please enter a phone number');
+                isValid = false;
+            } else if (!validatePhone(phone)) {
+                showFormError('phone', 'Please enter a valid phone number');
+                isValid = false;
+            }
+
+            if (!email) {
+                showFormError('email', 'Please enter your email');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showFormError('email', 'Please enter a valid email address');
+                isValid = false;
+            }
+
+            if (!message) {
+                showFormError('message', 'Please enter your message');
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            try {
+                // Send to Google Apps Script
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        name: name,
+                        phone: phone,
+                        email: email,
+                        message: message
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showFormMessage('Thank you! Your enquiry has been submitted successfully. We\'ll get back to you soon.', 'success');
+                    form.reset();
+                } else {
+                    showFormMessage('Something went wrong. Please try again or contact us directly.', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showFormMessage('Something went wrong. Please try again or contact us directly.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Enquiry';
+            }
+        });
+
+        // ============ SCROLL REVEAL ANIMATION ============
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.category-card, .reason-card, .highlight-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
