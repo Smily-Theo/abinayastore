@@ -2,7 +2,7 @@
 
 A live e-commerce storefront for Abinaya Store, showcasing products with a clean, responsive shopping experience.
 
-**Live site:** deployment link coming soon
+**Live site:** https://abinayastores-dgl.vercel.app
 
 ## Built with
 
